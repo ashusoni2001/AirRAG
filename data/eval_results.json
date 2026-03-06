@@ -1,0 +1,357 @@
+{
+  "config": {
+    "model": "gemma-3-1b-it-Q4_K_M.gguf",
+    "cpu_mode": false,
+    "expand_mode": "keyword",
+    "final_top_k": 3,
+    "rerank_top_k": 15
+  },
+  "summary": {
+    "answered": 19,
+    "total": 20,
+    "answer_rate": 0.95,
+    "avg_time_ms": 1076.7233450023923
+  },
+  "results": [
+    {
+      "id": 1,
+      "difficulty": "medium",
+      "not_found": false,
+      "answer": "The context states that Jane was reading a novel of fashionable life, and the giants appeared as gaunt goblins.",
+      "time_ms": 1321.9694000290474,
+      "timings": {
+        "embed_query_ms": 209.862300005625,
+        "cache_lookup_ms": 0.00549999822396785,
+        "query_expansion_ms": 0.4886000097030774,
+        "retrieve_ms": 251.25590000243392,
+        "rerank_ms": 249.78540001029614,
+        "build_context_ms": 0.02269999822601676,
+        "llm_generate_ms": 610.5490000045393,
+        "total_ms": 1321.9694000290474
+      }
+    },
+    {
+      "id": 2,
+      "difficulty": "hard",
+      "not_found": false,
+      "answer": "While the context doesn’t explicitly state the song, it describes Bessie singing a mournful refrain about a long time ago.",
+      "time_ms": 795.7828000216978,
+      "timings": {
+        "embed_query_ms": 62.895800001570024,
+        "cache_lookup_ms": 0.0027999922167509794,
+        "query_expansion_ms": 0.3116000007139519,
+        "retrieve_ms": 141.848300001584,
+        "rerank_ms": 153.03700001095422,
+        "build_context_ms": 0.017300000763498247,
+        "llm_generate_ms": 437.67000001389533,
+        "total_ms": 795.7828000216978
+      }
+    },
+    {
+      "id": 3,
+      "difficulty": "medium",
+      "not_found": false,
+      "answer": "Jane told Mr. Lloyd that her parents were named Eyre.",
+      "time_ms": 655.9700000070734,
+      "timings": {
+        "embed_query_ms": 51.93929999950342,
+        "cache_lookup_ms": 0.0013999961083754897,
+        "query_expansion_ms": 0.927500004763715,
+        "retrieve_ms": 141.0910000122385,
+        "rerank_ms": 152.2700000059558,
+        "build_context_ms": 0.018099992303177714,
+        "llm_generate_ms": 309.7226999962004,
+        "total_ms": 655.9700000070734
+      }
+    },
+    {
+      "id": 4,
+      "difficulty": "medium",
+      "not_found": false,
+      "answer": "Mr. Lloyd suggested that Mrs. Reed should not allow Jane to be treated as a child by her family, as she could not love or care for her.",
+      "time_ms": 935.2728000085335,
+      "timings": {
+        "embed_query_ms": 58.78010000742506,
+        "cache_lookup_ms": 0.0013999961083754897,
+        "query_expansion_ms": 0.2204999909736216,
+        "retrieve_ms": 123.23559999640565,
+        "rerank_ms": 180.59770000400022,
+        "build_context_ms": 0.019400002202019095,
+        "llm_generate_ms": 572.4181000114186,
+        "total_ms": 935.2728000085335
+      }
+    },
+    {
+      "id": 5,
+      "difficulty": "medium",
+      "not_found": false,
+      "answer": "According to the text, Helen Burns describes Miss Temple as “pensive a few minutes, then rousing herself, she said cheerfully—‘But you two are my visitors to-night; I must treat",
+      "time_ms": 1843.625899986364,
+      "timings": {
+        "embed_query_ms": 54.28320000646636,
+        "cache_lookup_ms": 0.0013999961083754897,
+        "query_expansion_ms": 0.30509999487549067,
+        "retrieve_ms": 161.13000000768807,
+        "rerank_ms": 234.89399999380112,
+        "build_context_ms": 0.0329999893438071,
+        "llm_generate_ms": 1392.9791999980807,
+        "total_ms": 1843.625899986364
+      }
+    },
+    {
+      "id": 6,
+      "difficulty": "hard",
+      "not_found": false,
+      "answer": "Helen dreamed about the “book-closet” when Miss Scatcherd inflicted the strokes on her neck.",
+      "time_ms": 2011.3638000184437,
+      "timings": {
+        "embed_query_ms": 297.409200007678,
+        "cache_lookup_ms": 0.001600012183189392,
+        "query_expansion_ms": 8.914999998523854,
+        "retrieve_ms": 351.12300000037067,
+        "rerank_ms": 424.1438000026392,
+        "build_context_ms": 0.007700000423938036,
+        "llm_generate_ms": 929.7634999966249,
+        "total_ms": 2011.3638000184437
+      }
+    },
+    {
+      "id": 7,
+      "difficulty": "easy",
+      "not_found": false,
+      "answer": "During January, February, and part of March, the deep snows, and after their melting, the almost impassable roads, prevented our stirring beyond the garden walls, except to go to church.",
+      "time_ms": 1798.1542999914382,
+      "timings": {
+        "embed_query_ms": 174.61590000311844,
+        "cache_lookup_ms": 0.0014999968698248267,
+        "query_expansion_ms": 0.5072999920230359,
+        "retrieve_ms": 371.30339999566786,
+        "rerank_ms": 563.6068000021623,
+        "build_context_ms": 0.011199997970834374,
+        "llm_generate_ms": 688.1082000036258,
+        "total_ms": 1798.1542999914382
+      }
+    },
+    {
+      "id": 8,
+      "difficulty": "easy",
+      "not_found": false,
+      "answer": "During the lecture about the students’ hair, Mr. Brocklehurst’s family was presented as deferentially received by Miss Temple, suggesting a lack of respect for the students’ appearance.",
+      "time_ms": 1294.177200004924,
+      "timings": {
+        "embed_query_ms": 69.78730000264477,
+        "cache_lookup_ms": 0.0014999968698248267,
+        "query_expansion_ms": 0.3324999997857958,
+        "retrieve_ms": 168.12899999786168,
+        "rerank_ms": 242.81450000125915,
+        "build_context_ms": 0.007700000423938036,
+        "llm_generate_ms": 813.1047000060789,
+        "total_ms": 1294.177200004924
+      }
+    },
+    {
+      "id": 9,
+      "difficulty": "medium",
+      "not_found": false,
+      "answer": "Helen Burns said, “But what have I to do with millions? The eighty, I know, despise me.”",
+      "time_ms": 864.4830000121146,
+      "timings": {
+        "embed_query_ms": 108.32400000072084,
+        "cache_lookup_ms": 0.0024000037228688598,
+        "query_expansion_ms": 0.36269999691285193,
+        "retrieve_ms": 134.8846000037156,
+        "rerank_ms": 177.8484000096796,
+        "build_context_ms": 0.007499998901039362,
+        "llm_generate_ms": 443.0533999984618,
+        "total_ms": 864.4830000121146
+      }
+    },
+    {
+      "id": 10,
+      "difficulty": "easy",
+      "not_found": true,
+      "answer": "Not found in context.",
+      "time_ms": 611.4139999990584,
+      "timings": {
+        "embed_query_ms": 62.43669999821577,
+        "cache_lookup_ms": 0.0017999991541728377,
+        "query_expansion_ms": 0.30759999935980886,
+        "retrieve_ms": 147.28530000138562,
+        "rerank_ms": 192.3291999992216,
+        "build_context_ms": 0.016200006939470768,
+        "llm_generate_ms": 209.037199994782,
+        "total_ms": 611.4139999990584
+      }
+    },
+    {
+      "id": 11,
+      "difficulty": "hard",
+      "not_found": false,
+      "answer": "Miss Gryce was a teacher who was still in her role at Thornfield, and her notable characteristic was that she was the headmistress of the school. She was described as being “the one",
+      "time_ms": 936.2030000047525,
+      "timings": {
+        "embed_query_ms": 28.277599994908087,
+        "cache_lookup_ms": 0.001200009137392044,
+        "query_expansion_ms": 0.07500000356230885,
+        "retrieve_ms": 107.02460000175051,
+        "rerank_ms": 161.1133999977028,
+        "build_context_ms": 0.007499998901039362,
+        "llm_generate_ms": 639.7036999987904,
+        "total_ms": 936.2030000047525
+      }
+    },
+    {
+      "id": 12,
+      "difficulty": "medium",
+      "not_found": false,
+      "answer": "Mr. Rochester treated guests with a sarcastic and dismissive demeanor, particularly when Adele was occupied with her preparations. He demanded silence and distraction from Jane, and expressed his disapproval of her presence.",
+      "time_ms": 1385.3546999889659,
+      "timings": {
+        "embed_query_ms": 126.04509999800939,
+        "cache_lookup_ms": 0.0012999953469261527,
+        "query_expansion_ms": 0.22790000366512686,
+        "retrieve_ms": 224.201399993035,
+        "rerank_ms": 251.71310000587255,
+        "build_context_ms": 0.007700000423938036,
+        "llm_generate_ms": 783.1581999926129,
+        "total_ms": 1385.3546999889659
+      }
+    },
+    {
+      "id": 13,
+      "difficulty": "medium",
+      "not_found": false,
+      "answer": "Mr. Rochester justified his authority by claiming he “only twined my waist with his arm and riveted me to his side.” He also stated that he “disavowed nothing” and seemed “",
+      "time_ms": 1370.8926999825053,
+      "timings": {
+        "embed_query_ms": 62.3522999958368,
+        "cache_lookup_ms": 0.0013999961083754897,
+        "query_expansion_ms": 0.16349999350495636,
+        "retrieve_ms": 163.10649999650195,
+        "rerank_ms": 318.6697999917669,
+        "build_context_ms": 0.012999997125007212,
+        "llm_generate_ms": 826.5862000116613,
+        "total_ms": 1370.8926999825053
+      }
+    },
+    {
+      "id": 14,
+      "difficulty": "medium",
+      "not_found": false,
+      "answer": "Jane responded with a mixture of irritation and a desire to leave, stating “I would far rather she went, sir.”",
+      "time_ms": 736.3909000268904,
+      "timings": {
+        "embed_query_ms": 59.91660000290722,
+        "cache_lookup_ms": 0.0013999961083754897,
+        "query_expansion_ms": 0.45950000640004873,
+        "retrieve_ms": 140.42380001046695,
+        "rerank_ms": 111.68180000095163,
+        "build_context_ms": 0.013800003216601908,
+        "llm_generate_ms": 423.89400000683963,
+        "total_ms": 736.3909000268904
+      }
+    },
+    {
+      "id": 15,
+      "difficulty": "hard",
+      "not_found": false,
+      "answer": "Mrs. Fairfax received a letter from Mr. Rochester and looked at the direction, “Now I suppose we shall know whether we are to expect his return or not.”",
+      "time_ms": 858.886000016355,
+      "timings": {
+        "embed_query_ms": 46.85180001251865,
+        "cache_lookup_ms": 0.002900007530115545,
+        "query_expansion_ms": 0.3220000071451068,
+        "retrieve_ms": 139.39130000653677,
+        "rerank_ms": 148.78059999318793,
+        "build_context_ms": 0.008499991963617504,
+        "llm_generate_ms": 523.5288999974728,
+        "total_ms": 858.886000016355
+      }
+    },
+    {
+      "id": 16,
+      "difficulty": "medium",
+      "not_found": false,
+      "answer": "At the beginning of Chapter XXIII, the weather is described as “splendid Midsummer shone over England: skies so pure, suns so radiant as were then seen in succession, seldom favour even singly",
+      "time_ms": 1002.3627999908058,
+      "timings": {
+        "embed_query_ms": 51.84480000752956,
+        "cache_lookup_ms": 0.0016999983927235007,
+        "query_expansion_ms": 0.7324999896809459,
+        "retrieve_ms": 144.74319999862928,
+        "rerank_ms": 152.70009999221656,
+        "build_context_ms": 0.014800010831095278,
+        "llm_generate_ms": 652.3256999935256,
+        "total_ms": 1002.3627999908058
+      }
+    },
+    {
+      "id": 17,
+      "difficulty": "hard",
+      "not_found": false,
+      "answer": "“dangerous he looked: his black eyes darted sparks.”",
+      "time_ms": 653.7302999640815,
+      "timings": {
+        "embed_query_ms": 53.5500999976648,
+        "cache_lookup_ms": 0.0023999891709536314,
+        "query_expansion_ms": 1.8423999863443896,
+        "retrieve_ms": 133.98089999100193,
+        "rerank_ms": 147.82710000872612,
+        "build_context_ms": 0.014399993233382702,
+        "llm_generate_ms": 316.5129999979399,
+        "total_ms": 653.7302999640815
+      }
+    },
+    {
+      "id": 18,
+      "difficulty": "medium",
+      "not_found": false,
+      "answer": "According to the text, Diana and Mary Rivers initially laughed and kissed each other before Mary patted Carlo, who was wild with delight, and asked eagerly if all was well.",
+      "time_ms": 863.4692999912659,
+      "timings": {
+        "embed_query_ms": 55.79040000156965,
+        "cache_lookup_ms": 0.0017999991541728377,
+        "query_expansion_ms": 0.3301999968243763,
+        "retrieve_ms": 151.91200000117533,
+        "rerank_ms": 141.42279999214225,
+        "build_context_ms": 0.013800003216601908,
+        "llm_generate_ms": 513.9982999971835,
+        "total_ms": 863.4692999912659
+      }
+    },
+    {
+      "id": 19,
+      "difficulty": "medium",
+      "not_found": false,
+      "answer": "Jane showed St. John Rivers a portrait of Miss Oliver, the heiress. She offered him a “change” – a visit to her house.",
+      "time_ms": 789.6437000163132,
+      "timings": {
+        "embed_query_ms": 16.45749999443069,
+        "cache_lookup_ms": 0.001300009898841381,
+        "query_expansion_ms": 0.18909999926108867,
+        "retrieve_ms": 170.19910000090022,
+        "rerank_ms": 223.85080000094604,
+        "build_context_ms": 0.009100011084228754,
+        "llm_generate_ms": 378.93679999979213,
+        "total_ms": 789.6437000163132
+      }
+    },
+    {
+      "id": 20,
+      "difficulty": "easy",
+      "not_found": false,
+      "answer": "Mr. Rochester sustained a grim smile contorting his lips, and he muttered – “No, by God! I took care that none should hear of it— or of her under that name.” He",
+      "time_ms": 805.3202999872155,
+      "timings": {
+        "embed_query_ms": 36.73009999329224,
+        "cache_lookup_ms": 0.001100008375942707,
+        "query_expansion_ms": 0.1545999984955415,
+        "retrieve_ms": 50.04259999259375,
+        "rerank_ms": 272.90179999545217,
+        "build_context_ms": 0.009399998816661537,
+        "llm_generate_ms": 445.48070000018924,
+        "total_ms": 805.3202999872155
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "source": "Jane Eyre by Charlotte Brontë",
+    "total_questions": 20,
+    "purpose": "RAG application evaluation dataset",
+    "note": "Page numbers refer to the uploaded PDF edition (813 pages)"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "question": "What book was Jane reading that she found eerie and dreary, with giants appearing as gaunt goblins?",
+      "answer": "Jane was reading a volume with marvellous pictures that previously charmed her, but now the giants looked like gaunt goblins, the pigmies like malevolent imps, and Gulliver seemed a desolate wanderer. The text implies it was 'Gulliver's Travels' by Jonathan Swift.",
+      "source_page_range": "35-36",
+      "difficulty": "medium"
+    },
+    {
+      "id": 2,
+      "question": "What song did Bessie sing while making a bonnet for Georgiana's doll?",
+      "answer": "Bessie sang 'In the days when we went gipsying, A long time ago.' She then passed into another doleful ballad about a poor orphan child: 'My feet they are sore, and my limbs they are weary.'",
+      "source_page_range": "35-36",
+      "difficulty": "hard"
+    },
+    {
+      "id": 3,
+      "question": "What did Jane tell Mr. Lloyd about her relatives named Eyre?",
+      "answer": "Jane told Mr. Lloyd that she had asked Aunt Reed once about relatives, and Mrs. Reed said Jane possibly might have some poor, low relations called Eyre, but she knew nothing about them. When asked if she'd like to go to them, Jane said no, as she associated poverty with degradation.",
+      "source_page_range": "40-41",
+      "difficulty": "medium"
+    },
+    {
+      "id": 4,
+      "question": "What recommendation did Mr. Lloyd make to Mrs. Reed about Jane after his visit?",
+      "answer": "Mr. Lloyd recommended that Jane be sent to school. He had observed that 'the child ought to have change of air and scene' and noted her 'nerves not in a good state.' The recommendation was readily adopted by Mrs. Reed.",
+      "source_page_range": "42-43",
+      "difficulty": "medium"
+    },
+    {
+      "id": 5,
+      "question": "How did Helen Burns describe Miss Temple's character and teaching style?",
+      "answer": "Helen said Miss Temple was full of goodness and it pained her to be severe to anyone. She saw Helen's errors and told her of them gently, and gave liberal praise when deserved. Helen contrasted this with her own inability to be cured of her faults even by Miss Temple's mild and rational expostulations.",
+      "source_page_range": "99-100",
+      "difficulty": "medium"
+    },
+    {
+      "id": 6,
+      "question": "What place did Helen Burns dream about when she should have been listening to Miss Scatcherd?",
+      "answer": "Helen dreamed of being in Northumberland, hearing the bubbling of a little brook called Deepden that ran near her family's house. When it came to her turn to reply in class, she had to be awakened and had no answer ready because she had been listening to the visionary brook instead of the lesson.",
+      "source_page_range": "99-100",
+      "difficulty": "hard"
+    },
+    {
+      "id": 7,
+      "question": "What were the physical hardships the students at Lowood School endured during winter?",
+      "answer": "During January through part of March, the students had insufficient clothing for the severe cold, no boots (so snow melted in their shoes), ungloved hands covered with chilblains, and swollen raw feet that were tortured when thrust into shoes each morning. They also had a scanty supply of food barely sufficient to keep alive a delicate invalid, and older girls would coax or threaten younger pupils out of their portions.",
+      "source_page_range": "105-106",
+      "difficulty": "easy"
+    },
+    {
+      "id": 8,
+      "question": "What hypocrisy was revealed when Mr. Brocklehurst's family arrived during his lecture about the students' hair at Lowood?",
+      "answer": "While Mr. Brocklehurst demanded all the girls' plaited hair be cut off to 'mortify the lusts of the flesh,' his own wife and two daughters arrived splendidly attired in velvet, silk, and furs. His daughters wore grey beaver hats with ostrich plumes and had elaborately curled light tresses, while his wife wore a costly velvet shawl trimmed with ermine and a false front of French curls.",
+      "source_page_range": "114-115",
+      "difficulty": "easy"
+    },
+    {
+      "id": 9,
+      "question": "What did Helen Burns say to comfort Jane after Mr. Brocklehurst publicly shamed her?",
+      "answer": "Helen told Jane that besides the earth and the race of men, there is an invisible world and kingdom of spirits that watch and guard us. She said that even if they were dying in pain and shame with scorn and hatred crushing them, angels see their tortures and recognize their innocence. God waits only the separation of spirit from flesh to crown them with a full reward, so they should never sink overwhelmed with distress.",
+      "source_page_range": "124-125",
+      "difficulty": "medium"
+    },
+    {
+      "id": 10,
+      "question": "How long had Jane been at Lowood when she felt the desire for liberty and change?",
+      "answer": "Jane had been at Lowood for eight years. She had never left the school during that time — Mrs. Reed never sent for her to Gateshead, no family member visited, and she had no communication with the outer world by letter or message. After eight years of the same routine, she desired liberty, then settled for wishing for 'at least a new servitude.'",
+      "source_page_range": "152-153",
+      "difficulty": "easy"
+    },
+    {
+      "id": 11,
+      "question": "Who was Miss Gryce and what was notable about her?",
+      "answer": "Miss Gryce was a teacher who occupied the same room as Jane at Lowood. She was described as a heavy Welshwoman who kept Jane from her reflections by a prolonged effusion of small talk. Jane wished sleep would silence her, and eventually Miss Gryce snored at last.",
+      "source_page_range": "152-153",
+      "difficulty": "hard"
+    },
+    {
+      "id": 12,
+      "question": "How did Mr. Rochester behave towards Jane when guests were present in the dining-room at Thornfield?",
+      "answer": "Mr. Rochester asked Jane to draw her chair closer, saying he could not see her without disturbing his comfortable position. Though Jane would have preferred to remain in the shade, Rochester had such a direct way of giving orders that she obeyed promptly. He appeared different from usual — less stern, less gloomy, with a smile on his lips and sparkling eyes, in his after-dinner mood: more expanded, genial, and self-indulgent.",
+      "source_page_range": "233-234",
+      "difficulty": "medium"
+    },
+    {
+      "id": 13,
+      "question": "How did Rochester justify his authority over Jane during their conversation?",
+      "answer": "Rochester acknowledged he had made his request in an 'absurd, almost insolent form' and said he did not wish to treat Jane as an inferior. He claimed only such superiority as must result from twenty years' difference in age and a century's advance in experience, saying this was legitimate, and by virtue of this alone he desired her to talk to him and divert his thoughts.",
+      "source_page_range": "238-239",
+      "difficulty": "medium"
+    },
+    {
+      "id": 14,
+      "question": "How did Jane respond when Rochester told her Adèle was the illegitimate daughter of a French opera dancer and suggested Jane might want to leave?",
+      "answer": "Jane said Adèle was not answerable for either her mother's faults or Rochester's. She said she had a regard for Adèle, and now knowing she was parentless — forsaken by her mother and disowned by Rochester — Jane would cling closer to her than before. She asked how she could possibly prefer the spoilt pet of a wealthy family who would hate her governess, to a lonely little orphan who leaned towards her as a friend.",
+      "source_page_range": "260-261",
+      "difficulty": "medium"
+    },
+    {
+      "id": 15,
+      "question": "What physical reaction did Jane have when Mrs. Fairfax received a letter from Mr. Rochester?",
+      "answer": "When Mrs. Fairfax announced the letter was from the master, a fiery glow suddenly rose to Jane's face (which she attributed to hot coffee), her hand shook, and she involuntarily spilt half the contents of her cup into her saucer. She deliberately chose not to consider the reasons for these reactions.",
+      "source_page_range": "291-292",
+      "difficulty": "hard"
+    },
+    {
+      "id": 16,
+      "question": "What season and weather is described at the beginning of Chapter XXIII, and what was Adèle doing that day?",
+      "answer": "It was a splendid Midsummer in England with pure skies and radiant suns, described as if Italian days had come from the South like glorious passenger birds resting on the cliffs of Albion. The hay was all got in, fields were green and shorn, roads white and baked. Adèle had been gathering wild strawberries in Hay Lane half the day and had gone to bed weary with the sun.",
+      "source_page_range": "442-443",
+      "difficulty": "medium"
+    },
+    {
+      "id": 17,
+      "question": "How did Rochester describe Jane when he physically seized her arm during their confrontation?",
+      "answer": "Rochester described Jane as at once 'so frail and so indomitable' — a mere reed he could bend with finger and thumb. But he recognized that no matter what he did with the 'cage,' he could not reach the 'savage, beautiful creature' inside. He said her eye defied him with more than courage — with a stern triumph — and that he might conquer the house, but the inmate would escape to heaven.",
+      "source_page_range": "568-569",
+      "difficulty": "hard"
+    },
+    {
+      "id": 18,
+      "question": "How did Diana and Mary Rivers differ in their manner when they first met Jane after her recovery?",
+      "answer": "Diana took Jane's hand, shook her head, and scolded her gently for not waiting for permission to come downstairs, calling her 'Poor child — poor girl!' Diana spoke with authority and had a voice like the cooing of a dove. Mary, while equally intelligent and pretty, was more reserved in expression and more distant in manners, expressing pleasure calmly and briefly at seeing Jane well.",
+      "source_page_range": "614-615",
+      "difficulty": "medium"
+    },
+    {
+      "id": 19,
+      "question": "What portrait did Jane show to St. John Rivers, and what deal did she offer him?",
+      "answer": "Jane showed St. John a portrait of Miss Rosamond Oliver. After he admitted the resemblance, Jane offered to paint him a careful and faithful duplicate of the picture, provided he admitted the gift would be acceptable to him. St. John gazed at it longingly, noting the eye was well managed and the expression perfect, saying 'It smiles!' Jane then asked if having such a painting would comfort or wound him when he was in Madagascar, the Cape, or India.",
+      "source_page_range": "664-665",
+      "difficulty": "medium"
+    },
+    {
+      "id": 20,
+      "question": "What injuries did Mr. Rochester sustain in the fire at Thornfield Hall, and where did he go to live afterwards?",
+      "answer": "Rochester lost one eye (knocked out) and one hand (crushed and amputated by surgeon Mr. Carter) when a beam fell on him as he came down the great staircase. His other eye became inflamed and he lost sight in that as well, making him completely blind. He went to live at Ferndean, a manor-house on a farm about thirty miles away, described as quite a desolate spot, with only old John and his wife for company.",
+      "source_page_range": "768-770",
+      "difficulty": "easy"
+    }
+  ]
+}

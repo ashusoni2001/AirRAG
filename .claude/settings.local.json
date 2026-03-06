@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:ggufloader.github.io)",
+      "WebFetch(domain:www.stratosphereips.org)",
+      "WebFetch(domain:www.distillabs.ai)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:arxiv.org)",
+      "WebFetch(domain:qwenlm.github.io)",
+      "Bash(ls:*)",
+      "Bash(wc:*)",
+      "Bash(python:*)",
+      "Bash(mkdir:*)",
+      "Bash(touch:*)",
+      "Bash(pip:*)",
+      "Bash(echo:*)",
+      "Bash(huggingface-cli:*)",
+      "Bash(where:*)",
+      "Bash(conda install:*)",
+      "Bash(conda search:*)",
+      "Bash(conda create:*)",
+      "Bash(conda run:*)",
+      "Bash(E:/Anaconda/envs/openrag/python.exe:*)",
+      "Bash(\"E:/Anaconda/envs/openrag/Library/bin/llama-quantize.exe\":*)",
+      "Bash(cmd.exe:*)",
+      "Bash(/e/Anaconda/envs/openrag/python.exe:*)",
+      "Bash(PYTHONPATH=src PYTHONIOENCODING=utf-8 conda run:*)",
+      "Bash(python3:*)",
+      "Bash(PYTHONIOENCODING=utf-8 :/Anaconda/envs/openrag/python.exe:*)",
+      "Bash(PYTHONIOENCODING=utf-8 conda run:*)",
+      "Bash(curl:*)",
+      "WebFetch(domain:medium.com)",
+      "WebFetch(domain:devblogs.microsoft.com)",
+      "WebFetch(domain:blog.lmcache.ai)",
+      "WebFetch(domain:www.aussieai.com)",
+      "WebFetch(domain:llama-cpp-python.readthedocs.io)"
+    ]
+  }
+}
