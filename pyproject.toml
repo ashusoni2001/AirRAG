@@ -26,13 +26,21 @@ dependencies = [
     "fastapi>=0.110.0",
     "uvicorn>=0.30.0",
 
+    # Chunking (sentence-boundary-aware)
+    "semchunk>=2.0.0",
+
+    # System monitoring
+    "psutil>=6.0",
+
+    # Model downloads
+    "huggingface_hub>=0.20.0",
+
     # Core
     "numpy>=1.26.0",
 ]
 
 [project.optional-dependencies]
 experiments = [
-    "psutil>=6.0",
     "tabulate>=0.9",
 ]
 ui = [

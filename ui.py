@@ -146,75 +146,92 @@ def ingest_jane_eyre():
 
 # ─── Query ─────────────────────────────────────────────────────────────────
 
+def _format_result(result, show_chunks: bool) -> tuple[str, str]:
+    """Format a QueryResult into markdown strings for answer and chunks."""
+    t = result.timings
+    answer = result.answer
+
+    meta_parts = []
+    if result.from_cache:
+        meta_parts.append("**[CACHE HIT]**")
+    meta_parts.append(f"**Total:** {t.get('total_ms', 0):.0f}ms")
+    meta_parts.append(f"**LLM:** {t.get('llm_generate_ms', 0):.0f}ms")
+
+    if result.token_usage:
+        pt = result.token_usage.get("prompt_tokens", 0)
+        ct = result.token_usage.get("completion_tokens", 0)
+        llm_s = t.get("llm_generate_ms", 1) / 1000
+        tps = ct / llm_s if llm_s > 0 and ct > 0 else 0
+        meta_parts.append(f"**Tokens:** {pt}p/{ct}c")
+        meta_parts.append(f"**Speed:** {tps:.1f} t/s")
+
+    meta_parts.append(f"**Mem:** {t.get('memory_mb', 0):.0f}MB")
+
+    timing_parts = [
+        f"Embed: {t.get('embed_query_ms', 0):.0f}ms",
+        f"Cache: {t.get('cache_lookup_ms', 0):.0f}ms",
+    ]
+    if "query_expansion_ms" in t:
+        timing_parts.append(f"QueryExpand: {t['query_expansion_ms']:.0f}ms")
+    timing_parts.append(f"Retrieve: {t.get('retrieve_ms', 0):.0f}ms")
+    timing_parts.append(f"Rerank: {t.get('rerank_ms', 0):.0f}ms")
+    if "neighbor_expand_ms" in t:
+        timing_parts.append(f"Neighbors: {t['neighbor_expand_ms']:.0f}ms")
+    timing_parts.append(f"Context: {t.get('build_context_ms', 0):.0f}ms")
+    timing_parts.append(f"LLM: {t.get('llm_generate_ms', 0):.0f}ms")
+    timing_detail = " | ".join(timing_parts)
+
+    output = f"### Answer\n\n{answer}\n\n---\n{' | '.join(meta_parts)}\n\n{timing_detail}"
+
+    chunks_text = ""
+    if show_chunks and result.chunks:
+        chunks_parts = []
+        for i, rc in enumerate(result.chunks):
+            chunks_parts.append(
+                f"**Chunk {i + 1}** (score: {rc.score:.4f}, "
+                f"source: {rc.chunk.source})\n"
+                f"```\n{rc.chunk.text[:300]}...\n```"
+            )
+        chunks_text = "\n\n".join(chunks_parts)
+
+    return output, chunks_text
+
+
 def query_pipeline(question: str, show_chunks: bool):
+    """Streaming query — yields partial answers as tokens arrive."""
     if pipeline is None:
-        return "Load a model and ingest a document first.", ""
+        yield "Load a model and ingest a document first.", ""
+        return
 
     if not question.strip():
-        return "Enter a question.", ""
+        yield "Enter a question.", ""
+        return
 
     if not ingested_docs:
-        return "No documents indexed. Ingest a document first.", ""
+        yield "No documents indexed. Ingest a document first.", ""
+        return
 
     try:
         print(f"[QUERY] '{question[:50]}...' | docs={ingested_docs} | cache={current_config.cache.enabled}")
-        result = pipeline.query(question)
-        t = result.timings
-        print(f"[RESULT] answer='{result.answer[:50]}...' | from_cache={result.from_cache} | "
-              f"chunks={len(result.chunks)} | total={t.get('total_ms', 0):.0f}ms")
 
-        # Format answer
-        answer = result.answer
+        final_result = None
+        for result in pipeline.query_stream(question):
+            final_result = result
+            # During streaming, show partial answer without full timings
+            if "llm_generate_ms" not in result.timings:
+                yield f"### Answer\n\n{result.answer}...", ""
+            else:
+                # Final result with complete timings
+                output, chunks_text = _format_result(result, show_chunks)
+                yield output, chunks_text
 
-        # Metadata
-        meta_parts = []
-        if result.from_cache:
-            meta_parts.append("**[CACHE HIT]**")
-        meta_parts.append(f"**Total:** {t.get('total_ms', 0):.0f}ms")
-        meta_parts.append(f"**LLM:** {t.get('llm_generate_ms', 0):.0f}ms")
-
-        if result.token_usage:
-            pt = result.token_usage.get("prompt_tokens", 0)
-            ct = result.token_usage.get("completion_tokens", 0)
-            llm_s = t.get("llm_generate_ms", 1) / 1000
-            tps = ct / llm_s if llm_s > 0 and ct > 0 else 0
-            meta_parts.append(f"**Tokens:** {pt}p/{ct}c")
-            meta_parts.append(f"**Speed:** {tps:.1f} t/s")
-
-        meta_parts.append(f"**Mem:** {t.get('memory_mb', 0):.0f}MB")
-
-        timing_parts = [
-            f"Embed: {t.get('embed_query_ms', 0):.0f}ms",
-            f"Cache: {t.get('cache_lookup_ms', 0):.0f}ms",
-        ]
-        if "query_expansion_ms" in t:
-            timing_parts.append(f"QueryExpand: {t['query_expansion_ms']:.0f}ms")
-        timing_parts.append(f"Retrieve: {t.get('retrieve_ms', 0):.0f}ms")
-        timing_parts.append(f"Rerank: {t.get('rerank_ms', 0):.0f}ms")
-        if "neighbor_expand_ms" in t:
-            timing_parts.append(f"Neighbors: {t['neighbor_expand_ms']:.0f}ms")
-        timing_parts.append(f"Context: {t.get('build_context_ms', 0):.0f}ms")
-        timing_parts.append(f"LLM: {t.get('llm_generate_ms', 0):.0f}ms")
-        timing_detail = " | ".join(timing_parts)
-
-        output = f"### Answer\n\n{answer}\n\n---\n{' | '.join(meta_parts)}\n\n{timing_detail}"
-
-        # Chunks
-        chunks_text = ""
-        if show_chunks and result.chunks:
-            chunks_parts = []
-            for i, rc in enumerate(result.chunks):
-                chunks_parts.append(
-                    f"**Chunk {i + 1}** (score: {rc.score:.4f}, "
-                    f"source: {rc.chunk.source})\n"
-                    f"```\n{rc.chunk.text[:300]}...\n```"
-                )
-            chunks_text = "\n\n".join(chunks_parts)
-
-        return output, chunks_text
+        if final_result:
+            t = final_result.timings
+            print(f"[RESULT] answer='{final_result.answer[:50]}...' | from_cache={final_result.from_cache} | "
+                  f"chunks={len(final_result.chunks)} | total={t.get('total_ms', 0):.0f}ms")
 
     except Exception as e:
-        return f"Query error: {e}", ""
+        yield f"Query error: {e}", ""
 
 
 # ─── Gradio UI ─────────────────────────────────────────────────────────────

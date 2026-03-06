@@ -24,7 +24,7 @@ bm25_top_k = 50
 dense_top_k = 50
 rrf_k = 60
 rerank_top_k = 15
-final_top_k = 3
+final_top_k = 5
 
 [reranker]
 model_name = "ms-marco-TinyBERT-L-2-v2"   # L-12 is 1.2s, TinyBERT is ~200ms

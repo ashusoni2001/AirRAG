@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -286,6 +287,117 @@ class Pipeline:
             token_usage={
                 "prompt_tokens": llm_response.prompt_tokens,
                 "completion_tokens": llm_response.completion_tokens,
+            },
+        )
+
+    def query_stream(self, question: str) -> Iterator[QueryResult]:
+        """Streaming variant of query(). Yields partial QueryResults as tokens arrive.
+
+        Retrieval runs fully first, then LLM tokens stream in. Each yield
+        updates ``answer`` with the accumulated text so far. The final yield
+        contains complete timings and token_usage.
+        """
+        assert self._loaded, "Call pipeline.load() before querying"
+        assert self._embedder is not None
+        assert self._retriever is not None
+        assert self._reranker is not None
+        assert self._llm is not None
+        assert self._cache is not None
+
+        timings: dict[str, float] = {}
+
+        # Step 1: Embed query
+        t0 = time.perf_counter()
+        query_embedding = self._embedder.embed_query(question)
+        timings["embed_query_ms"] = (time.perf_counter() - t0) * 1000
+
+        # Step 2: Cache check
+        t0 = time.perf_counter()
+        cached = self._cache.lookup(query_embedding)
+        timings["cache_lookup_ms"] = (time.perf_counter() - t0) * 1000
+
+        if cached is not None:
+            yield QueryResult(
+                answer=cached,
+                chunks=[],
+                timings=timings,
+                from_cache=True,
+            )
+            return
+
+        # Step 2.5: Multi-query expansion
+        if self._query_expander is not None:
+            t0 = time.perf_counter()
+            query_variants = self._query_expander.expand(question)
+            timings["query_expansion_ms"] = (time.perf_counter() - t0) * 1000
+        else:
+            query_variants = [question]
+
+        # Step 3: Retrieve
+        t0 = time.perf_counter()
+        if len(query_variants) > 1:
+            candidates = self._multi_retrieve(query_variants)
+        else:
+            candidates = self._retriever.retrieve(
+                query=question,
+                query_embedding=query_embedding,
+                top_k=self._config.retriever.rerank_top_k,
+            )
+        timings["retrieve_ms"] = (time.perf_counter() - t0) * 1000
+
+        # Step 4: Rerank
+        t0 = time.perf_counter()
+        reranked = self._reranker.rerank(
+            query=question,
+            chunks=candidates,
+            top_k=self._config.retriever.final_top_k,
+        )
+        timings["rerank_ms"] = (time.perf_counter() - t0) * 1000
+
+        # Step 4.5: Neighbor context expansion
+        neighbor_window = self._config.context.neighbor_window
+        if neighbor_window > 0:
+            t0 = time.perf_counter()
+            reranked = self._expand_with_neighbors(reranked, neighbor_window)
+            timings["neighbor_expand_ms"] = (time.perf_counter() - t0) * 1000
+
+        # Step 5: Build context
+        t0 = time.perf_counter()
+        context = self._context_builder.build(question, reranked)
+        timings["build_context_ms"] = (time.perf_counter() - t0) * 1000
+
+        # Step 6: Stream LLM generation
+        messages = self._build_messages(context, question)
+        t0 = time.perf_counter()
+        accumulated = []
+        for token in self._llm.generate_stream(messages, self._config.llm.max_gen_tokens):
+            accumulated.append(token)
+            yield QueryResult(
+                answer="".join(accumulated),
+                chunks=reranked,
+                timings=timings,
+                from_cache=False,
+            )
+        timings["llm_generate_ms"] = (time.perf_counter() - t0) * 1000
+
+        # Final result with complete stats
+        llm_resp = self._llm.last_stream_response
+        final_answer = llm_resp.text
+
+        # Step 7: Cache store
+        self._cache.store(query_embedding, question, final_answer)
+
+        timings["total_ms"] = sum(timings.values())
+        timings["memory_mb"] = get_memory_mb()
+
+        yield QueryResult(
+            answer=final_answer,
+            chunks=reranked,
+            timings=timings,
+            from_cache=False,
+            token_usage={
+                "prompt_tokens": llm_resp.prompt_tokens,
+                "completion_tokens": llm_resp.completion_tokens,
             },
         )
 

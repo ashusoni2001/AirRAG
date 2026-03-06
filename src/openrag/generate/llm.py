@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import time
+from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Protocol, runtime_checkable
 
@@ -86,6 +87,44 @@ class LlamaCppLLM:
             text=text,
             prompt_tokens=usage.get("prompt_tokens", 0),
             completion_tokens=usage.get("completion_tokens", 0),
+            total_ms=elapsed_ms,
+        )
+
+    def generate_stream(
+        self, messages: list[dict[str, str]], max_tokens: int | None = None
+    ) -> Iterator[str]:
+        """Yield text tokens as they're generated.
+
+        After the generator is exhausted, ``self.last_stream_response``
+        holds the final ``LLMResponse`` with aggregated stats.
+        """
+        max_tok = max_tokens or self._config.max_gen_tokens
+
+        start = time.perf_counter()
+        stream = self._llm.create_chat_completion(
+            messages=messages,
+            max_tokens=max_tok,
+            temperature=self._config.temperature,
+            top_p=self._config.top_p,
+            stream=True,
+        )
+
+        full_text: list[str] = []
+        completion_tokens = 0
+        for chunk in stream:
+            delta = chunk["choices"][0].get("delta", {})
+            content = delta.get("content", "")
+            if content:
+                full_text.append(content)
+                completion_tokens += 1  # approximate: 1 chunk ≈ 1 token
+                yield content
+
+        elapsed_ms = (time.perf_counter() - start) * 1000
+        joined = self._clean_response("".join(full_text))
+        self.last_stream_response = LLMResponse(
+            text=joined,
+            prompt_tokens=0,  # not available in streaming mode
+            completion_tokens=completion_tokens,
             total_ms=elapsed_ms,
         )
 
