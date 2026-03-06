@@ -56,7 +56,7 @@ dev = [
 ]
 
 [project.scripts]
-openrag = "openrag.server:main"
+openrag = "openrag.cli:main"
 
 [build-system]
 requires = ["setuptools>=68.0"]

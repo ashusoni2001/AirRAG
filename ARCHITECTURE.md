@@ -551,6 +551,81 @@ These were learned through empirical testing, not theory:
 
 ---
 
+## Known Limitations
+
+### Retrieval Limitations
+
+**1. Implicit/Dialogue-Based Information**
+Queries asking about information conveyed through dialogue or implication fail when the query vocabulary doesn't match the text. Example: "How did Helen Burns describe Miss Temple's character?" fails because the book conveys this through dialogue ("her language is singularly agreeable to me") — the words "describe" and "character" never appear near the relevant passage. BM25 can't match, and bge-small-en-v1.5 (33M params) can't bridge the semantic gap.
+
+**2. Vocabulary Mismatch (Embedding Model Limitation)**
+bge-small-en-v1.5 is a 33M parameter model. It cannot bridge large vocabulary gaps between query terms and document terms. "What book was Jane reading?" vs. "Bewick's History of British Birds" — the embedding model sees no connection between "book" and "Bewick's History." Multi-query expansion partially mitigates this but doesn't fully solve it.
+
+**3. Cross-Chunk Answers**
+When an answer spans a chunk boundary (e.g., a sentence starts in chunk N and ends in chunk N+1), retrieval may find only one half. `neighbor_window=1` mitigates this but is disabled on CPU to save context tokens. With `chunk_overlap=300`, most boundaries are covered, but not all.
+
+**4. No Per-Document Retrieval Scoping**
+When multiple documents are indexed, retrieval searches across all documents. A query about Jane Eyre may retrieve chunks from a machine learning textbook if terms overlap. No `doc_id` filter exists yet.
+
+**5. Table and Structured Data**
+pdfplumber extracts tables, but the chunker linearizes them into plain text. Row/column relationships are destroyed. Queries like "What was the value in row 3, column 4?" are unanswerable. Financial reports, spreadsheets, and comparison tables are poorly served.
+
+**6. Synopsis/TOC Poisoning (Partially Fixed)**
+Generic overview pages ("This novel tells the story of...") score highest for every query because they contain all important terms. The chunker filters pages matching common synopsis patterns, but unusual formats or custom TOC layouts may slip through.
+
+### LLM Limitations
+
+**7. CPU Latency — Physics Bottleneck**
+On i5-8th-gen (DDR4-2666), LLM inference takes ~10-12s per query (1B model) due to memory bandwidth limits. Streaming reduces *perceived* latency to ~2s TTFT, but total time is unchanged. The 3-second target is mathematically impossible without TurboRAG KV-cache pre-computation or a fundamentally different inference engine.
+
+```
+Decode 40 tokens at ~20 t/s:  2,000ms
+Prefill ~500 tokens at ~100 t/s: 5,000ms
+Retrieval pipeline:               500ms
+Total:                          ~7,500ms (best case, 1B model)
+```
+
+A 3B model (Llama 3.2 3B) doubles this to ~15-20s on CPU.
+
+**8. Small Model Hallucination**
+1B-3B class models occasionally hallucinate details not present in the context, especially for nuanced questions. The system prompt instructs "Answer using ONLY the provided context" but small models don't always follow this instruction reliably. There is no hallucination detection or guardrail.
+
+**9. Fixed Generation Length**
+`max_gen_tokens=40` forces concise answers. For questions requiring longer explanations, summaries, or multi-part answers, the output is truncated. Increasing this proportionally increases CPU latency.
+
+**10. No Multi-Turn Conversation**
+Each query is independent. There is no conversation history, coreference resolution, or follow-up question handling. "What about his wife?" after asking about Rochester will fail — the system doesn't know who "his" refers to.
+
+### Indexing Limitations
+
+**11. No Incremental Updates**
+Modifying or deleting pages in a document requires full re-ingestion. There is no mechanism to update individual chunks or re-embed specific pages.
+
+**12. No Document Deletion from UI**
+Documents can only be deleted programmatically via `store.delete_document()`. The Gradio UI has no delete button.
+
+**13. Contextual Enrichment Causes Term Pollution**
+LLM-generated chunk prefixes (contextual retrieval) add generic terms like "Jane Eyre" to every chunk, drowning discriminating BM25 terms. Disabled by default. A potential fix: store enriched text in a separate column, use it only for dense embeddings while keeping BM25 on raw text.
+
+**14. Single-Threaded Ingestion**
+Chunking and embedding run sequentially. A 1000-page PDF takes several minutes to ingest. No parallel processing of chunks or batch embedding optimization.
+
+### Architecture Limitations
+
+**15. No Authentication or Multi-User Support**
+The system is designed for single-user, single-machine deployment. No user accounts, access control, or audit logging.
+
+**16. SQLite Concurrency**
+SQLite supports concurrent reads but only one writer at a time. Under heavy concurrent write load (multiple simultaneous ingestions), writes will serialize. Not an issue for the target use case (single user) but limits scalability.
+
+**17. No Format Support Beyond PDF/DOCX**
+Plain text, HTML, Markdown, Excel, PowerPoint, email (.eml/.msg), and image-based documents (scanned PDFs without OCR) are not supported.
+
+**18. Eval Set is Single-Document**
+The 20-question evaluation set tests only Jane Eyre. Multi-document retrieval quality, cross-document reasoning, and domain-specific documents (legal, medical, technical) are untested.
+
+---
+
 ## What's Not Yet Implemented
 
 | Feature | Status | Notes |
